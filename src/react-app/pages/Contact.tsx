@@ -1,11 +1,11 @@
 import { useState, type FormEvent } from 'react';
 import PageHeader from '@/react-app/components/PageHeader';
-import { company, services, whatsappLink } from '@/react-app/data/site';
+import { audiences, capabilities, company, whatsappLink } from '@/react-app/data/site';
 
 // O formulário não envia dados para nenhum servidor: ele monta a mensagem
 // e abre o WhatsApp do visitante. Assim não existe chave de API no site.
 export default function Contact() {
-  const [form, setForm] = useState({ nome: '', empresa: '', servico: '', mensagem: '' });
+  const [form, setForm] = useState({ nome: '', empresa: '', perfil: '', servico: '', mensagem: '' });
 
   const update = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -13,6 +13,7 @@ export default function Contact() {
   const buildMessage = () =>
     [
       `Olá! Meu nome é ${form.nome.trim()}${form.empresa.trim() ? `, da ${form.empresa.trim()}` : ''}.`,
+      form.perfil && `Perfil: ${form.perfil}.`,
       form.servico && `Assunto: ${form.servico}.`,
       form.mensagem.trim(),
     ]
@@ -33,7 +34,7 @@ export default function Contact() {
 
   return (
     <>
-      <PageHeader title="Fale com a PLAGE System">
+      <PageHeader title="Vamos conversar sobre o seu processo">
         O caminho mais rápido é o WhatsApp. Conte em poucas linhas o que você precisa e respondemos no mesmo dia útil.
       </PageHeader>
 
@@ -50,19 +51,30 @@ export default function Contact() {
                 <input name="nome" required autoComplete="name" value={form.nome} onChange={update} className={input} />
               </label>
               <label className="block font-medium">
-                Empresa <span className="font-normal text-ink-muted">(opcional)</span>
+                Órgão ou empresa <span className="font-normal text-ink-muted">(opcional)</span>
                 <input name="empresa" autoComplete="organization" value={form.empresa} onChange={update} className={input} />
               </label>
             </div>
-            <label className="block font-medium">
-              Assunto
-              <select name="servico" value={form.servico} onChange={update} className={input}>
-                <option value="">Ainda não sei</option>
-                {services.map((s) => (
-                  <option key={s.id} value={s.name}>{s.name}</option>
-                ))}
-              </select>
-            </label>
+            <div className="grid gap-6 sm:grid-cols-2">
+              <label className="block font-medium">
+                Você representa
+                <select name="perfil" value={form.perfil} onChange={update} className={input}>
+                  <option value="">Selecione</option>
+                  {audiences.map((a) => (
+                    <option key={a.id} value={a.title}>{a.title}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="block font-medium">
+                Assunto
+                <select name="servico" value={form.servico} onChange={update} className={input}>
+                  <option value="">Ainda não sei</option>
+                  {capabilities.map((c) => (
+                    <option key={c.id} value={c.name}>{c.name}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
             <label className="block font-medium">
               O que você precisa?
               <textarea
@@ -72,7 +84,7 @@ export default function Contact() {
                 rows={6}
                 value={form.mensagem}
                 onChange={update}
-                placeholder="Ex.: Controlamos o estoque em planilha e os números nunca batem com o depósito."
+                placeholder="Ex.: Os pedidos do almoxarifado chegam por e-mail e são lançados à mão em uma planilha."
                 className={`${input} resize-y`}
               />
             </label>

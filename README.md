@@ -7,8 +7,8 @@ Site da [PLAGE System](https://plagesystem.com.br), publicado na Vercel a partir
 Quase todo o texto está em `src/react-app/data/site.ts`:
 
 - `company`: telefone, e-mail, endereço e redes sociais.
-- `projects`: os projetos exibidos no site (cada um gera uma página em `/projetos/<slug>`).
-- `services`: os serviços e o que é entregue em cada um.
+- `audiences`, `capabilities` e `solutions`: públicos atendidos, o que a empresa faz e as soluções exibidas.
+
 
 Títulos e descrições para o Google ficam em `src/react-app/data/seo.ts`.
 
@@ -19,7 +19,7 @@ Títulos e descrições para o Google ficam em `src/react-app/data/seo.ts`.
   Open Graph e dados estruturados (schema.org), além do `sitemap.xml`.
 - Não há backend nem chaves de API. O formulário de contato monta a mensagem e abre o WhatsApp.
 - `vercel.json` define cabeçalhos de segurança (CSP, HSTS, X-Frame-Options etc.) e redireciona as antigas
-  URLs `/produtos` para `/projetos`.
+  URLs (`/produtos`, `/projetos`, `/servicos`) para `/solucoes`.
 
 ## Rodar localmente
 

@@ -1,45 +1,29 @@
 import { Link } from 'react-router';
-import { company, projects, whatsappLink } from '@/react-app/data/site';
+import { company, whatsappLink } from '@/react-app/data/site';
 
 export default function Footer() {
   return (
     <footer className="bg-petrol-deep text-white/75">
       <div className="wrap grid gap-12 py-16 md:grid-cols-12">
-        <div className="md:col-span-4">
+        <div className="md:col-span-5">
           <img src="/img/logo-claro.png" alt="PLAGE System" width={520} height={194} loading="lazy" className="h-12 w-auto" />
-          <p className="mt-5 max-w-xs leading-relaxed">
-            Sistemas, sites e automações para empresas que querem organizar a operação e decidir com números.
+          <p className="mt-5 max-w-sm leading-relaxed">
+            {company.positioning} para o {company.segments.toLowerCase()}. {company.promise}.
           </p>
         </div>
 
         <div className="md:col-span-3">
-          <h2 className="font-semibold text-white">Projetos</h2>
+          <h2 className="font-semibold text-white">Navegação</h2>
           <ul className="mt-4 space-y-2">
-            {projects.map((p) => (
-              <li key={p.slug}>
-                <Link to={`/projetos/${p.slug}`} className="hover:text-gold-light">
-                  {p.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="md:col-span-2">
-          <h2 className="font-semibold text-white">Empresa</h2>
-          <ul className="mt-4 space-y-2">
-            <li><Link to="/servicos" className="hover:text-gold-light">Serviços</Link></li>
+            <li><Link to="/solucoes" className="hover:text-gold-light">Soluções</Link></li>
+            <li><Link to="/solucoes#setor-publico" className="hover:text-gold-light">Para o setor público</Link></li>
+            <li><Link to="/solucoes#empresas" className="hover:text-gold-light">Para empresas</Link></li>
             <li><Link to="/sobre" className="hover:text-gold-light">Sobre</Link></li>
             <li><Link to="/contato" className="hover:text-gold-light">Contato</Link></li>
-            <li>
-              <a href={company.store} target="_blank" rel="noopener noreferrer" className="hover:text-gold-light">
-                Loja PLAGE Store
-              </a>
-            </li>
           </ul>
         </div>
 
-        <address className="not-italic md:col-span-3">
+        <address className="not-italic md:col-span-4">
           <h2 className="font-semibold text-white">Contato</h2>
           <ul className="mt-4 space-y-2">
             <li>
