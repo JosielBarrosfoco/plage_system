@@ -7,6 +7,8 @@ import { projectModels } from '@/react-app/data/projects';
 import FlowDiagram from '@/react-app/components/FlowDiagram';
 import Icon from '@/react-app/components/Icon';
 import CtaBand from '@/react-app/components/CtaBand';
+import PartnerLogos from '@/react-app/components/PartnerLogos';
+import AwardHighlight from '@/react-app/components/AwardHighlight';
 
 export default function Home() {
   return (
@@ -46,6 +48,18 @@ export default function Home() {
           </div>
           <div className="lg:col-span-6">
             <FlowDiagram />
+          </div>
+        </div>
+      </section>
+
+      {/* Parceiros */}
+      <section className="border-b border-line bg-white py-10 md:py-12" aria-labelledby="parceiros">
+        <div className="wrap">
+          <h2 id="parceiros" className="text-center text-base font-semibold text-ink-muted">
+            Parceiros e instituições que reconhecem o nosso trabalho
+          </h2>
+          <div className="mt-8">
+            <PartnerLogos />
           </div>
         </div>
       </section>
@@ -170,6 +184,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <AwardHighlight />
 
       {/* Modelos de projetos B2B */}
       <section className="border-t border-line bg-white py-16 md:py-24" aria-labelledby="modelos">

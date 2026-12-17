@@ -74,6 +74,13 @@ export const pages: PageMeta[] = [
     keywords: baseKeywords,
   },
   {
+    path: '/reconhecimentos',
+    title: 'Premiações, notícias e parceiros | PLAGE System',
+    description:
+      'Comercial 360, liderado pelo fundador da PLAGE System com o CIENTEC RR, está entre as oito soluções premiadas pela ABDI e pelo MDIC no concurso E-commerce.BR. Veja notícias e parceiros.',
+    keywords: 'premiação ABDI, E-commerce.BR, MDIC, CIENTEC RR, Sebrae, Comercial 360, inovação Roraima, ' + baseKeywords,
+  },
+  {
     path: '/contato',
     title: 'Contato | PLAGE System',
     description: `Agende um diagnóstico com a PLAGE System pelo WhatsApp ${company.phoneDisplay} ou pelo e-mail ${company.email}. Atendemos órgãos públicos e empresas.`,

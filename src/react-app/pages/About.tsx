@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import PageHeader from '@/react-app/components/PageHeader';
 import CtaBand from '@/react-app/components/CtaBand';
+import PartnerLogos from '@/react-app/components/PartnerLogos';
 import Icon from '@/react-app/components/Icon';
 import { company, principles } from '@/react-app/data/site';
 
@@ -54,7 +55,25 @@ export default function About() {
         </aside>
       </section>
 
-      <section className="border-t border-line bg-white py-14 md:py-20" aria-labelledby="compromissos">
+      <section className="border-t border-line bg-white py-14 md:py-20" aria-labelledby="parceiros">
+        <div className="wrap">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <h2 id="parceiros" className="text-2xl font-bold text-petrol sm:text-3xl">Parceiros e reconhecimento</h2>
+            <Link to="/reconhecimentos" className="link shrink-0 font-semibold text-petrol">
+              Ver premiações e notícias
+            </Link>
+          </div>
+          <p className="mt-4 max-w-prose text-lg leading-relaxed text-ink-muted">
+            O Comercial 360, liderado pelo nosso fundador com o CIENTEC RR, está entre as oito soluções premiadas pela
+            ABDI e pelo MDIC no concurso nacional E-commerce.BR.
+          </p>
+          <div className="mt-10">
+            <PartnerLogos />
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line py-14 md:py-20" aria-labelledby="compromissos">
         <div className="wrap">
           <h2 id="compromissos" className="text-2xl font-bold text-petrol sm:text-3xl">Compromissos em todo projeto</h2>
           <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">

@@ -19,6 +19,7 @@ export default function Footer() {
             <li><Link to="/solucoes#setor-publico" className="hover:text-gold-light">Para o setor público</Link></li>
             <li><Link to="/solucoes#empresas" className="hover:text-gold-light">Para empresas</Link></li>
             <li><Link to="/projetos" className="hover:text-gold-light">Modelos de projetos</Link></li>
+            <li><Link to="/reconhecimentos" className="hover:text-gold-light">Premiações e parceiros</Link></li>
             <li><Link to="/sobre" className="hover:text-gold-light">Sobre</Link></li>
             <li><Link to="/contato" className="hover:text-gold-light">Contato</Link></li>
           </ul>
