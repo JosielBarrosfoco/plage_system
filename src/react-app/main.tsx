@@ -1,10 +1,19 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import "@/react-app/index.css";
-import App from "@/react-app/App.tsx";
+import { StrictMode } from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router';
+import '@fontsource-variable/schibsted-grotesk';
+import '@/react-app/index.css';
+import AppRoutes from '@/react-app/routes';
 
-createRoot(document.getElementById("root")!).render(
+const root = document.getElementById('root')!;
+const app = (
   <StrictMode>
-    <App />
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
   </StrictMode>
 );
+
+// Páginas geradas no build já trazem o HTML pronto (bom para o Google); só "hidratamos".
+if (root.hasChildNodes()) hydrateRoot(root, app);
+else createRoot(root).render(app);

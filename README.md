@@ -1,50 +1,35 @@
-# PLAGE System — Site de Soluções Digitais
+# PLAGE System — site institucional
 
-Aplicação web desenvolvida para apresentar produtos, serviços e informações de contato da **PLAGE System**. Este repositório reúne a interface React e a estrutura de execução da aplicação.
+Site da [PLAGE System](https://plagesystem.com.br), publicado na Vercel a partir da branch `main`.
 
-## O que existe no projeto
+## Como editar o conteúdo
 
-- Página inicial e páginas institucionais.
-- Catálogo de **produtos** e página de detalhes por rota.
-- Página de **serviços** e formulário/área de **contato**.
-- Componente de acesso ao WhatsApp.
-- Estrutura de frontend e worker para a aplicação.
+Quase todo o texto está em `src/react-app/data/site.ts`:
 
-## Stack identificada no repositório
+- `company`: telefone, e-mail, endereço e redes sociais.
+- `audiences`, `capabilities` e `solutions`: públicos atendidos, o que a empresa faz e as soluções exibidas.
+- `data/projects.ts`: modelos de projetos e modelos de sites exibidos em `/projetos`.
 
-- **React 19**, **TypeScript**, **Vite** e **React Router**.
-- **Tailwind CSS**, **Lucide React** e **Framer Motion**.
-- **Hono** e **Zod** no conjunto de dependências.
-- Ferramentas de desenvolvimento: **ESLint**, **TypeScript** e **Wrangler/Cloudflare**.
 
-## Executar localmente
+Títulos e descrições para o Google ficam em `src/react-app/data/seo.ts`.
 
-Pré-requisito: Node.js e npm em versões compatíveis com o projeto.
+## Como funciona
+
+- React + TypeScript + Vite + Tailwind CSS.
+- No build, `scripts/prerender.mjs` gera um HTML completo para cada página, com título, descrição,
+  Open Graph e dados estruturados (schema.org), além do `sitemap.xml`.
+- Não há backend nem chaves de API. O formulário de contato monta a mensagem e abre o WhatsApp.
+- `vercel.json` define cabeçalhos de segurança (CSP, HSTS, X-Frame-Options etc.) e redireciona as antigas
+  URLs (`/produtos`, `/projetos`, `/servicos`) para `/solucoes`.
+
+## Rodar localmente
 
 ```bash
-git clone https://github.com/JosielBarrosfoco/plage_system.git
-cd plage_system
 npm install
-npm run dev
+npm run dev      # desenvolvimento
+npm run build    # gera a pasta dist/
+npm run preview  # testa o build
 ```
 
-Para compilar e analisar o projeto:
-
-```bash
-npm run build
-npm run lint
-```
-
-## Organização
-
-- `src/react-app/pages/`: telas e rotas.
-- `src/react-app/components/`: componentes reutilizáveis.
-- `src/worker/`: código do worker.
-- `src/shared/`: código compartilhado.
-- `migrations/`: arquivos de migração presentes no repositório.
-
-## Sobre minha atuação
-
-Projeto relacionado ao desenvolvimento web e à apresentação de soluções digitais. Este repositório pode ser analisado para conhecer a organização da aplicação, o frontend React/TypeScript e os fluxos de navegação.
-
-**Autor:** [Josiel Barros](https://github.com/JosielBarrosfoco) · [Portfólio](https://josielbarros.dev/)
+> Nunca coloque chaves ou senhas em arquivos dentro de `src/`: tudo ali vai para o navegador do visitante.
+> Se um dia precisar de uma chave, use uma função de servidor (Vercel Functions) e variáveis de ambiente.

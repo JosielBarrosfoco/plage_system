@@ -1,0 +1,8 @@
+{
+  "name": "PLAGE System",
+  "short_name": "PLAGE",
+  "icons": [{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }],
+  "theme_color": "#04393F",
+  "background_color": "#EEF3F1",
+  "display": "browser"
+}
