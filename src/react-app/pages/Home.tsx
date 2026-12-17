@@ -2,6 +2,8 @@ import { Link } from 'react-router';
 import { Building2, Landmark, Rocket } from 'lucide-react';
 import { audiences, capabilities, company, institutionalVideo, principles, solutions, steps, whatsappLink } from '@/react-app/data/site';
 import VideoShort from '@/react-app/components/VideoShort';
+import ProjectModelCard from '@/react-app/components/ProjectModelCard';
+import { projectModels } from '@/react-app/data/projects';
 import FlowDiagram from '@/react-app/components/FlowDiagram';
 import Icon from '@/react-app/components/Icon';
 import CtaBand from '@/react-app/components/CtaBand';
@@ -164,6 +166,30 @@ export default function Home() {
                 <p className="mt-1 text-sm font-medium text-teal-ink">{s.audience}</p>
                 <p className="mt-3 leading-relaxed text-ink-muted">{s.text}</p>
               </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Modelos de projetos B2B */}
+      <section className="border-t border-line bg-white py-16 md:py-24" aria-labelledby="modelos">
+        <div className="wrap">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-petrol px-3 py-1 text-sm font-semibold text-gold-light">
+                <Building2 size={16} aria-hidden="true" /> B2B
+              </span>
+              <h2 id="modelos" className="mt-4 max-w-2xl text-3xl font-bold tracking-tight text-petrol sm:text-4xl">
+                Modelos de projetos para empresas
+              </h2>
+            </div>
+            <Link to="/projetos" className="link shrink-0 font-semibold text-petrol">
+              Ver todos os modelos e sites
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {projectModels.slice(0, 3).map((p) => (
+              <ProjectModelCard key={p.id} project={p} />
             ))}
           </div>
         </div>

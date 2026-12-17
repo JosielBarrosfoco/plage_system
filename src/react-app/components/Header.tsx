@@ -5,6 +5,7 @@ import { whatsappLink } from '@/react-app/data/site';
 
 const nav = [
   { name: 'Soluções', to: '/solucoes' },
+  { name: 'Projetos', to: '/projetos' },
   { name: 'Sobre', to: '/sobre' },
   { name: 'Contato', to: '/contato' },
 ];

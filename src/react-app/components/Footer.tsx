@@ -18,6 +18,7 @@ export default function Footer() {
             <li><Link to="/solucoes" className="hover:text-gold-light">Soluções</Link></li>
             <li><Link to="/solucoes#setor-publico" className="hover:text-gold-light">Para o setor público</Link></li>
             <li><Link to="/solucoes#empresas" className="hover:text-gold-light">Para empresas</Link></li>
+            <li><Link to="/projetos" className="hover:text-gold-light">Modelos de projetos</Link></li>
             <li><Link to="/sobre" className="hover:text-gold-light">Sobre</Link></li>
             <li><Link to="/contato" className="hover:text-gold-light">Contato</Link></li>
           </ul>
@@ -33,11 +34,6 @@ export default function Footer() {
             </li>
             <li>
               <a href={`mailto:${company.email}`} className="break-all hover:text-gold-light">{company.email}</a>
-            </li>
-            <li>
-              {company.address.street}
-              <br />
-              {company.address.city}, {company.address.state}
             </li>
           </ul>
           <ul className="mt-5 flex gap-5 text-sm">

@@ -116,12 +116,6 @@ export default function Contact() {
                 </dd>
               </div>
               <div>
-                <dt className="text-sm text-white/60">Endereço</dt>
-                <dd className="text-lg">
-                  {company.address.street}, {company.address.city} – {company.address.state}
-                </dd>
-              </div>
-              <div>
                 <dt className="text-sm text-white/60">Redes sociais</dt>
                 <dd className="mt-1 flex gap-5">
                   <a href={company.social.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-gold-light">Instagram</a>

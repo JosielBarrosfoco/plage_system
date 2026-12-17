@@ -8,6 +8,7 @@ Quase todo o texto está em `src/react-app/data/site.ts`:
 
 - `company`: telefone, e-mail, endereço e redes sociais.
 - `audiences`, `capabilities` e `solutions`: públicos atendidos, o que a empresa faz e as soluções exibidas.
+- `data/projects.ts`: modelos de projetos e modelos de sites exibidos em `/projetos`.
 
 
 Títulos e descrições para o Google ficam em `src/react-app/data/seo.ts`.

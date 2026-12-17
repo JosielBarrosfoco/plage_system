@@ -9,7 +9,7 @@ export type PageMeta = {
 };
 
 const baseKeywords =
-  'GovTech, automação de processos, sistemas sob medida, sistemas para prefeituras, sistemas para órgãos públicos, transformação digital no setor público, inovação na gestão pública, software B2B, painéis de indicadores, integração de sistemas, Boa Vista RR, Roraima';
+  'GovTech, automação de processos, sistemas sob medida, sistemas para prefeituras, sistemas para órgãos públicos, transformação digital no setor público, inovação na gestão pública, software B2B, painéis de indicadores, integração de sistemas';
 
 export const organizationJsonLd = {
   '@context': 'https://schema.org',
@@ -24,13 +24,6 @@ export const organizationJsonLd = {
   telephone: company.phoneE164,
   description:
     'Automação e sistemas sob medida para o setor público e para empresas (GovTech e B2B). Inovação aplicada à gestão.',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: company.address.street,
-    addressLocality: company.address.city,
-    addressRegion: company.address.state,
-    addressCountry: company.address.country,
-  },
   areaServed: 'BR',
   sameAs: [company.social.instagram, company.social.facebook, company.social.linkedin],
   knowsAbout: ['GovTech', ...capabilities.map((c) => c.name)],
@@ -65,6 +58,13 @@ export const pages: PageMeta[] = [
         })),
       },
     ],
+  },
+  {
+    path: '/projetos',
+    title: 'Modelos de projetos para empresas | PLAGE System',
+    description:
+      'Modelos de sistemas e sites desenvolvidos pela PLAGE: ERP personalizado, controle financeiro, fluxo de caixa, gestão de obras, portal contábil, vendas B2B e mais.',
+    keywords: 'modelos de sistemas, ERP personalizado, sistema financeiro, gestão de obras, portal contábil, sites para empresas, ' + baseKeywords,
   },
   {
     path: '/sobre',

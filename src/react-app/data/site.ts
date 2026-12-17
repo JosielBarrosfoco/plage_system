@@ -15,12 +15,7 @@ export const company = {
   phoneDisplay: '(95) 98124-9755',
   phoneE164: '+5595981249755',
   whatsapp: '5595981249755',
-  address: {
-    street: 'Av. General Ataíde Teive, 832',
-    city: 'Boa Vista',
-    state: 'RR',
-    country: 'BR',
-  },
+  // Endereço removido a pedido: será definido depois (Goiânia).
   social: {
     instagram: 'https://www.instagram.com/plage_system/',
     facebook: 'https://www.facebook.com/profile.php?id=61585843803921',
