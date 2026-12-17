@@ -28,6 +28,12 @@ export const company = {
   },
 };
 
+/** Vídeo institucional (YouTube Shorts) voltado para empresas. */
+export const institutionalVideo = {
+  id: '64nlmGEf5xo',
+  title: 'Conheça a PLAGE System',
+};
+
 export function whatsappLink(message = 'Olá! Vim pelo site da PLAGE System e quero conversar sobre um projeto.') {
   return `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(message)}`;
 }

@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { Building2, Landmark, Rocket } from 'lucide-react';
-import { audiences, capabilities, company, principles, solutions, steps, whatsappLink } from '@/react-app/data/site';
+import { audiences, capabilities, company, institutionalVideo, principles, solutions, steps, whatsappLink } from '@/react-app/data/site';
+import VideoShort from '@/react-app/components/VideoShort';
 import FlowDiagram from '@/react-app/components/FlowDiagram';
 import Icon from '@/react-app/components/Icon';
 import CtaBand from '@/react-app/components/CtaBand';
@@ -85,6 +86,41 @@ export default function Home() {
                 </article>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Vídeo institucional */}
+      <section className="relative overflow-hidden bg-petrol py-16 text-white md:py-24" aria-labelledby="video">
+        <div aria-hidden="true" className="dot-grid absolute inset-0" />
+        <div className="wrap relative grid items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-gold-light">
+              <Building2 size={16} aria-hidden="true" /> Para empresas
+            </span>
+            <h2 id="video" className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">
+              Conheça a PLAGE System em um vídeo rápido
+            </h2>
+            <p className="mt-5 max-w-prose text-lg leading-relaxed text-white/75">
+              Veja como ajudamos empresas a organizar processos, automatizar tarefas e acompanhar resultados com
+              sistemas feitos sob medida para a realidade de cada negócio.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a
+                href={whatsappLink('Olá! Assisti ao vídeo da PLAGE System e quero conversar sobre a minha empresa.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-gold"
+              >
+                Quero uma solução para minha empresa
+              </a>
+              <Link to="/solucoes#empresas" className="btn-ghost-dark">
+                Soluções para empresas
+              </Link>
+            </div>
+          </div>
+          <div className="lg:col-span-5">
+            <VideoShort id={institutionalVideo.id} title={institutionalVideo.title} />
           </div>
         </div>
       </section>
