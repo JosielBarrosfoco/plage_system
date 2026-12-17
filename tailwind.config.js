@@ -1,73 +1,21 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: ["class"],
-  content: [
-    "./index.html",
-    "./src/react-app/**/*.{js,ts,jsx,tsx}",
-    "./src/lib/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/react-app/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        plage: {
-          dark: '#0A1F26',
-          'petrol-dark': '#051A20',
-          teal: '#00D9C0',
-          'teal-light': '#1FFFD9',
-          'teal-dark': '#00B8A3',
-          gold: '#F4C542',
-        },
-        // shadcn/ui color variables
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
-      },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        // Cores tiradas do logo PLAGE System
+        petrol: { DEFAULT: '#04393F', deep: '#022A2F', soft: '#0B4A51' },
+        teal: { DEFAULT: '#00B894', ink: '#007A63', pale: '#D5EFE7' },
+        gold: { DEFAULT: '#E5BA48', light: '#FCCE63', deep: '#C9A227' },
+        paper: '#EEF3F1',
+        ink: { DEFAULT: '#10292C', muted: '#4A6260' },
+        line: '#C9D8D4',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+        sans: ['"Schibsted Grotesk Variable"', 'system-ui', 'sans-serif'],
       },
-      backdropBlur: {
-        xs: '2px',
-      },
-      boxShadow: {
-        'glow-teal': '0 0 20px rgba(0, 217, 192, 0.3)',
-        'glow-gold': '0 0 20px rgba(244, 197, 66, 0.3)',
-      }
+      maxWidth: { prose: '65ch' },
     },
   },
   plugins: [],
