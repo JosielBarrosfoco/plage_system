@@ -12,6 +12,8 @@ export default function BlogPost() {
   const Body = post && bodies[post.slug];
   if (!post || !Body) return <NotFound />;
 
+  const related = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
+
   return (
     <>
       <article>
@@ -49,16 +51,18 @@ export default function BlogPost() {
         </div>
       </article>
 
-      <aside className="border-t border-line py-14 md:py-20" aria-labelledby="leia-tambem">
-        <div className="wrap">
-          <p id="leia-tambem" className="text-3xl font-bold tracking-tight text-petrol">Leia também</p>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {posts.filter((p) => p.slug !== post.slug).slice(0, 2).map((p) => (
-              <PostCard key={p.slug} post={p} />
-            ))}
+      {related.length > 0 && (
+        <aside className="border-t border-line py-14 md:py-20" aria-labelledby="leia-tambem">
+          <div className="wrap">
+            <p id="leia-tambem" className="text-3xl font-bold tracking-tight text-petrol">Leia também</p>
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
+              {related.map((p) => (
+                <PostCard key={p.slug} post={p} wide={related.length === 1} />
+              ))}
+            </div>
           </div>
-        </div>
-      </aside>
+        </aside>
+      )}
       <CtaBand />
     </>
   );

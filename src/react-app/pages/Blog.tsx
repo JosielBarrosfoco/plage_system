@@ -13,7 +13,7 @@ export default function Blog() {
       <section className="py-14 md:py-20" aria-label="Artigos">
         <div className="wrap grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {posts.map((p) => (
-            <PostCard key={p.slug} post={p} />
+            <PostCard key={p.slug} post={p} wide={posts.length === 1} />
           ))}
         </div>
       </section>
