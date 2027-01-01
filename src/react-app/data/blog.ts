@@ -1,5 +1,5 @@
 // Lista de artigos do blog, do mais novo para o mais antigo.
-// Para publicar um artigo: adicione os dados aqui, crie o texto em src/react-app/blog/
+// Para publicar um artigo: adicione os dados em `posts`, crie o texto em src/react-app/blog/
 // e registre o texto em src/react-app/blog/bodies.ts.
 
 /** Foto real de capa: arquivo em public/img/blog/, 1280 x 720, com uma versão .jpg para prévias de link. */
@@ -42,22 +42,11 @@ export const posts: Post[] = [
     },
     keywords: 'planilha ou sistema, trocar planilha por sistema, sistema de gestão para empresa, controle de estoque em planilha',
   },
-  {
-    slug: 'quanto-tempo-leva-para-fazer-um-sistema',
-    title: 'Quanto tempo leva para fazer um sistema sob medida?',
-    description:
-      'Entenda o que define o prazo de um sistema sob medida, quanto costuma levar cada etapa e o que a sua equipe pode fazer para não atrasar o projeto.',
-    topic: 'Contratação',
-    date: '2027-01-01',
-    minutes: 3,
-    cover: {
-      file: 'planejamento-de-telas',
-      alt: 'Pessoa organizando no quadro os desenhos das telas de um sistema',
-      author: 'Alvaro Reyes',
-      source: 'https://unsplash.com/photos/person-working-on-blue-and-white-paper-on-board-qWwpHwip31M',
-    },
-    keywords: 'quanto tempo leva para fazer um sistema, prazo de desenvolvimento de sistema, sistema sob medida, contratar sistema',
-  },
+];
+
+// Artigos prontos, aguardando aprovação. Não entram no site nem no sitemap.
+// Para publicar: mova para o início de `posts`, ajuste `date` e registre o texto em src/react-app/blog/bodies.ts.
+export const drafts: Post[] = [
   {
     slug: 'digitalizar-protocolo-prefeitura',
     title: 'Como digitalizar o protocolo da prefeitura: por onde começar',
@@ -73,6 +62,22 @@ export const posts: Post[] = [
       source: 'https://unsplash.com/photos/stacks-of-paper-documents-and-file-folders-snNHKZ-mGfE',
     },
     keywords: 'protocolo digital prefeitura, processo eletrônico municipal, prefeitura sem papel, governo digital municípios, Lei 14.129',
+  },
+  {
+    slug: 'quanto-tempo-leva-para-fazer-um-sistema',
+    title: 'Quanto tempo leva para fazer um sistema sob medida?',
+    description:
+      'Entenda o que define o prazo de um sistema sob medida, quanto costuma levar cada etapa e o que a sua equipe pode fazer para não atrasar o projeto.',
+    topic: 'Contratação',
+    date: '2027-01-01',
+    minutes: 3,
+    cover: {
+      file: 'planejamento-de-telas',
+      alt: 'Pessoa organizando no quadro os desenhos das telas de um sistema',
+      author: 'Alvaro Reyes',
+      source: 'https://unsplash.com/photos/person-working-on-blue-and-white-paper-on-board-qWwpHwip31M',
+    },
+    keywords: 'quanto tempo leva para fazer um sistema, prazo de desenvolvimento de sistema, sistema sob medida, contratar sistema',
   },
 ];
 
