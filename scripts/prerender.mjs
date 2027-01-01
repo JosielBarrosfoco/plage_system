@@ -20,7 +20,9 @@ function page(meta, url, { noindex = false } = {}) {
   const head = [
     noindex ? '<meta name="robots" content="noindex" />' : '<meta name="robots" content="index, follow, max-image-preview:large" />',
     meta.keywords ? `<meta name="keywords" content="${esc(meta.keywords)}" />` : '',
-    '<meta property="og:type" content="website" />',
+    `<meta property="og:type" content="${meta.article ? 'article' : 'website'}" />`,
+    meta.article ? `<meta property="article:published_time" content="${meta.article.published}" />` : '',
+    meta.article ? `<meta property="article:modified_time" content="${meta.article.modified}" />` : '',
     '<meta property="og:locale" content="pt_BR" />',
     '<meta property="og:site_name" content="PLAGE System" />',
     `<meta property="og:title" content="${esc(meta.title)}" />`,
@@ -57,7 +59,7 @@ const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages
-  .map((p) => `  <url><loc>${SITE_URL}${p.path === '/' ? '/' : p.path}</loc><lastmod>${today}</lastmod><priority>${p.path === '/' ? '1.0' : p.path.split('/').length > 2 ? '0.7' : '0.8'}</priority></url>`)
+  .map((p) => `  <url><loc>${SITE_URL}${p.path === '/' ? '/' : p.path}</loc><lastmod>${p.article?.modified ?? today}</lastmod><priority>${p.path === '/' ? '1.0' : p.path.split('/').length > 2 ? '0.7' : '0.8'}</priority></url>`)
   .join('\n')}
 </urlset>
 `;

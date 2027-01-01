@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://plagesystem.com.br/sitemap.xml
+Sitemap: https://www.plagesystem.com.br/sitemap.xml

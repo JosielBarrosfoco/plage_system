@@ -45,6 +45,47 @@
   }
 }
 
+/* Texto dos artigos do blog */
+@layer components {
+  .artigo {
+    @apply max-w-prose text-lg leading-[1.7];
+  }
+  .artigo > * + * {
+    @apply mt-5;
+  }
+  .artigo h2 {
+    @apply mt-12 text-2xl font-bold leading-tight tracking-tight text-petrol sm:text-[1.75rem];
+  }
+  .artigo a {
+    @apply link font-medium text-petrol;
+  }
+  .artigo strong {
+    @apply font-semibold text-petrol;
+  }
+  .artigo ul,
+  .artigo ol {
+    @apply space-y-3 pl-6;
+  }
+  .artigo ul {
+    @apply list-[square] marker:text-teal;
+  }
+  .artigo ol {
+    @apply list-decimal marker:font-semibold marker:text-teal-ink;
+  }
+  .artigo .tabela {
+    @apply overflow-x-auto rounded-xl border border-line;
+  }
+  .artigo table {
+    @apply w-full text-left text-[15px] sm:text-base leading-snug;
+  }
+  .artigo th {
+    @apply bg-petrol px-3 sm:px-4 py-3 font-semibold text-white;
+  }
+  .artigo td {
+    @apply border-t border-line px-3 sm:px-4 py-3 align-top;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

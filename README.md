@@ -11,6 +11,9 @@ Quase todo o texto está em `src/react-app/data/site.ts`:
 - `data/projects.ts`: modelos de projetos e modelos de sites exibidos em `/projetos`.
 
 
+O blog fica em `/blog`. A lista de artigos está em `src/react-app/data/blog.ts` e o texto de cada um em
+`src/react-app/blog/`. O artigo entra sozinho na listagem, no `sitemap.xml` e nos dados para o Google.
+
 Títulos e descrições para o Google ficam em `src/react-app/data/seo.ts`.
 
 ## Como funciona

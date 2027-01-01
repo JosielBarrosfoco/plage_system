@@ -7,6 +7,7 @@ const nav = [
   { name: 'Soluções', to: '/solucoes' },
   { name: 'Projetos', to: '/projetos' },
   { name: 'Premiações', to: '/reconhecimentos' },
+  { name: 'Blog', to: '/blog' },
   { name: 'Sobre', to: '/sobre' },
   { name: 'Contato', to: '/contato' },
 ];
@@ -21,7 +22,7 @@ export default function Header() {
           <img src="/img/logo-claro.png" alt="PLAGE System" width={520} height={194} className="h-9 w-auto sm:h-11" />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Principal">
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Principal">
           {nav.map((item) => (
             <NavLink
               key={item.to}
@@ -41,7 +42,7 @@ export default function Header() {
         <button
           type="button"
           onClick={() => setOpen(!open)}
-          className="-mr-2 rounded-md p-2 text-white md:hidden"
+          className="-mr-2 rounded-md p-2 text-white lg:hidden"
           aria-expanded={open}
           aria-controls="menu-mobile"
           aria-label={open ? 'Fechar menu' : 'Abrir menu'}
@@ -51,7 +52,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav id="menu-mobile" className="border-t border-white/10 bg-petrol-deep md:hidden" aria-label="Principal">
+        <nav id="menu-mobile" className="border-t border-white/10 bg-petrol-deep lg:hidden" aria-label="Principal">
           <div className="wrap flex flex-col py-3">
             {nav.map((item) => (
               <NavLink
