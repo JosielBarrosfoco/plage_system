@@ -35,9 +35,9 @@ export default function QuantoTempoLeva() {
               <td>Você vê como vai ficar antes de ser construído</td>
             </tr>
             <tr>
-              <td>Desenvolvimento</td>
+              <td>Construção</td>
               <td>2 a 4 semanas</td>
-              <td>Construção em partes, com testes da sua equipe</td>
+              <td>Feita em partes, com testes da sua equipe</td>
             </tr>
             <tr>
               <td>Implantação</td>
