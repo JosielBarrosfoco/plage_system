@@ -13,6 +13,8 @@ Quase todo o texto está em `src/react-app/data/site.ts`:
 
 O blog fica em `/blog`. A lista de artigos está em `src/react-app/data/blog.ts` e o texto de cada um em
 `src/react-app/blog/`. O artigo entra sozinho na listagem, no `sitemap.xml` e nos dados para o Google.
+Cada capa é uma foto real em `public/img/blog/` (1280 x 720): `nome.webp`, `nome-640.webp` e `nome.jpg`, esta para a
+prévia do link. Use fotos com licença livre e informe o autor. O blog não tem anúncios.
 
 Títulos e descrições para o Google ficam em `src/react-app/data/seo.ts`.
 

@@ -32,7 +32,12 @@ export default function BlogPost() {
                 </p>
               )}
             </div>
-            <PostCover name={post.cover} className="rounded-xl border border-white/10 lg:col-span-5" />
+            <figure className="lg:col-span-5">
+              <PostCover cover={post.cover} priority className="rounded-xl" />
+              <figcaption className="mt-3 text-sm text-white/60">
+                Foto: <a href={post.cover.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-white">{post.cover.author}, Unsplash</a>
+              </figcaption>
+            </figure>
           </div>
         </header>
         <div className="bg-white py-12 md:py-16">

@@ -17,6 +17,7 @@ const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
 function page(meta, url, { noindex = false } = {}) {
   const canonical = SITE_URL + (meta.path === '/' ? '/' : meta.path);
+  const img = meta.image ?? { path: '/og-image.png', width: 1200, height: 630 };
   const head = [
     noindex ? '<meta name="robots" content="noindex" />' : '<meta name="robots" content="index, follow, max-image-preview:large" />',
     meta.keywords ? `<meta name="keywords" content="${esc(meta.keywords)}" />` : '',
@@ -28,13 +29,14 @@ function page(meta, url, { noindex = false } = {}) {
     `<meta property="og:title" content="${esc(meta.title)}" />`,
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     `<meta property="og:url" content="${canonical}" />`,
-    `<meta property="og:image" content="${SITE_URL}/og-image.png" />`,
-    '<meta property="og:image:width" content="1200" />',
-    '<meta property="og:image:height" content="630" />',
+    `<meta property="og:image" content="${SITE_URL}${img.path}" />`,
+    `<meta property="og:image:width" content="${img.width}" />`,
+    `<meta property="og:image:height" content="${img.height}" />`,
+    img.alt ? `<meta property="og:image:alt" content="${esc(img.alt)}" />` : '',
     '<meta name="twitter:card" content="summary_large_image" />',
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
-    `<meta name="twitter:image" content="${SITE_URL}/og-image.png" />`,
+    `<meta name="twitter:image" content="${SITE_URL}${img.path}" />`,
     ...(meta.jsonLd ?? []).map((o) => `<script type="application/ld+json">${json(o)}</script>`),
   ]
     .filter(Boolean)

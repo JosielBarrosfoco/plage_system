@@ -1,5 +1,5 @@
 import { SITE_URL, capabilities, company, solutions } from './site';
-import { postPath, posts } from './blog';
+import { coverJpg, postPath, posts } from './blog';
 
 export type PageMeta = {
   path: string;
@@ -7,6 +7,8 @@ export type PageMeta = {
   description: string;
   keywords?: string;
   jsonLd?: object[];
+  /** Imagem da prévia do link (WhatsApp, LinkedIn). Sem ela, usa a imagem geral do site. */
+  image?: { path: string; width: number; height: number; alt: string };
   /** Só para artigos do blog. */
   article?: { published: string; modified: string };
 };
@@ -104,6 +106,7 @@ export const pages: PageMeta[] = [
       title: `${p.title} | PLAGE System`,
       description: p.description,
       keywords: p.keywords,
+      image: { path: coverJpg(p), width: 1280, height: 720, alt: p.cover.alt },
       article: { published: p.date, modified },
       jsonLd: [
         {
@@ -115,7 +118,7 @@ export const pages: PageMeta[] = [
           dateModified: modified,
           inLanguage: 'pt-BR',
           mainEntityOfPage: url,
-          image: `${SITE_URL}/og-image.png`,
+          image: SITE_URL + coverJpg(p),
           author: { '@type': 'Organization', name: company.name, url: SITE_URL },
           publisher: { '@type': 'Organization', name: company.name, logo: `${SITE_URL}/icon-512.png` },
         },

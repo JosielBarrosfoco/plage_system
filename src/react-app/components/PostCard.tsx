@@ -5,7 +5,7 @@ import { formatDate, postPath, type Post } from '@/react-app/data/blog';
 export default function PostCard({ post: p }: { post: Post }) {
   return (
     <article className="relative flex flex-col overflow-hidden rounded-xl border border-line bg-white transition-colors focus-within:border-teal hover:border-teal">
-      <PostCover name={p.cover} />
+      <PostCover cover={p.cover} />
       <div className="flex flex-1 flex-col p-7">
         <p className="text-sm font-semibold text-teal-ink">{p.topic}</p>
         <h2 className="mt-2 text-xl font-bold leading-snug text-petrol">
