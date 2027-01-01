@@ -1,4 +1,5 @@
 import { SITE_URL, capabilities, company, solutions } from './site';
+import { coverJpg, postPath, posts } from './blog';
 
 export type PageMeta = {
   path: string;
@@ -6,6 +7,10 @@ export type PageMeta = {
   description: string;
   keywords?: string;
   jsonLd?: object[];
+  /** Imagem da prévia do link (WhatsApp, LinkedIn). Sem ela, usa a imagem geral do site. */
+  image?: { path: string; width: number; height: number; alt: string };
+  /** Só para artigos do blog. */
+  article?: { published: string; modified: string };
 };
 
 const baseKeywords =
@@ -86,6 +91,48 @@ export const pages: PageMeta[] = [
     description: `Agende um diagnóstico com a PLAGE System pelo WhatsApp ${company.phoneDisplay} ou pelo e-mail ${company.email}. Atendemos órgãos públicos e empresas.`,
     keywords: 'contato, diagnóstico de processos, orçamento de sistema, ' + baseKeywords,
   },
+  {
+    path: '/blog',
+    title: 'Blog: gestão, sistemas e processos digitais | PLAGE System',
+    description:
+      'Artigos para empresas e órgãos públicos: quando trocar a planilha por um sistema, quanto tempo leva um projeto e como tirar processos do papel.',
+    keywords: 'blog de gestão, ' + baseKeywords,
+  },
+  ...posts.map((p): PageMeta => {
+    const url = SITE_URL + postPath(p.slug);
+    const modified = p.updated ?? p.date;
+    return {
+      path: postPath(p.slug),
+      title: `${p.title} | PLAGE System`,
+      description: p.description,
+      keywords: p.keywords,
+      image: { path: coverJpg(p), width: 1280, height: 720, alt: p.cover.alt },
+      article: { published: p.date, modified },
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: p.title,
+          description: p.description,
+          datePublished: p.date,
+          dateModified: modified,
+          inLanguage: 'pt-BR',
+          mainEntityOfPage: url,
+          image: SITE_URL + coverJpg(p),
+          author: { '@type': 'Organization', name: company.name, url: SITE_URL },
+          publisher: { '@type': 'Organization', name: company.name, logo: `${SITE_URL}/icon-512.png` },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Blog', item: `${SITE_URL}/blog` },
+            { '@type': 'ListItem', position: 2, name: p.title, item: url },
+          ],
+        },
+      ],
+    };
+  }),
 ];
 
 export const notFoundMeta: PageMeta = {

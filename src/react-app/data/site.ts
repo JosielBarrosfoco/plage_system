@@ -2,7 +2,8 @@
 // Para editar textos, soluções ou contatos, altere este arquivo.
 // Nada aqui é segredo: tudo que está neste arquivo vai para o navegador do visitante.
 
-export const SITE_URL = 'https://plagesystem.com.br';
+// Com "www": é o endereço principal na Vercel (sem www redireciona para cá).
+export const SITE_URL = 'https://www.plagesystem.com.br';
 
 export const company = {
   name: 'PLAGE System',

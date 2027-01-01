@@ -17,22 +17,26 @@ const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
 function page(meta, url, { noindex = false } = {}) {
   const canonical = SITE_URL + (meta.path === '/' ? '/' : meta.path);
+  const img = meta.image ?? { path: '/og-image.png', width: 1200, height: 630 };
   const head = [
     noindex ? '<meta name="robots" content="noindex" />' : '<meta name="robots" content="index, follow, max-image-preview:large" />',
     meta.keywords ? `<meta name="keywords" content="${esc(meta.keywords)}" />` : '',
-    '<meta property="og:type" content="website" />',
+    `<meta property="og:type" content="${meta.article ? 'article' : 'website'}" />`,
+    meta.article ? `<meta property="article:published_time" content="${meta.article.published}" />` : '',
+    meta.article ? `<meta property="article:modified_time" content="${meta.article.modified}" />` : '',
     '<meta property="og:locale" content="pt_BR" />',
     '<meta property="og:site_name" content="PLAGE System" />',
     `<meta property="og:title" content="${esc(meta.title)}" />`,
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     `<meta property="og:url" content="${canonical}" />`,
-    `<meta property="og:image" content="${SITE_URL}/og-image.png" />`,
-    '<meta property="og:image:width" content="1200" />',
-    '<meta property="og:image:height" content="630" />',
+    `<meta property="og:image" content="${SITE_URL}${img.path}" />`,
+    `<meta property="og:image:width" content="${img.width}" />`,
+    `<meta property="og:image:height" content="${img.height}" />`,
+    img.alt ? `<meta property="og:image:alt" content="${esc(img.alt)}" />` : '',
     '<meta name="twitter:card" content="summary_large_image" />',
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
-    `<meta name="twitter:image" content="${SITE_URL}/og-image.png" />`,
+    `<meta name="twitter:image" content="${SITE_URL}${img.path}" />`,
     ...(meta.jsonLd ?? []).map((o) => `<script type="application/ld+json">${json(o)}</script>`),
   ]
     .filter(Boolean)
@@ -57,7 +61,7 @@ const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages
-  .map((p) => `  <url><loc>${SITE_URL}${p.path === '/' ? '/' : p.path}</loc><lastmod>${today}</lastmod><priority>${p.path === '/' ? '1.0' : p.path.split('/').length > 2 ? '0.7' : '0.8'}</priority></url>`)
+  .map((p) => `  <url><loc>${SITE_URL}${p.path === '/' ? '/' : p.path}</loc><lastmod>${p.article?.modified ?? today}</lastmod><priority>${p.path === '/' ? '1.0' : p.path.split('/').length > 2 ? '0.7' : '0.8'}</priority></url>`)
   .join('\n')}
 </urlset>
 `;
